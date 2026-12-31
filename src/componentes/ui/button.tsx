@@ -11,6 +11,7 @@ const buttonVariants = cva(
         default: 'bg-obra text-grafite hover:bg-[#f2b600]',
         escuro: 'bg-grafite text-white hover:bg-[#333c43]',
         contorno: 'border-2 border-grafite bg-transparent text-grafite hover:bg-grafite/8',
+        claro: 'bg-white text-grafite hover:bg-inova',
         discreto:
           'text-grafite underline decoration-concreto-medio decoration-2 underline-offset-4 hover:decoration-grafite',
       },

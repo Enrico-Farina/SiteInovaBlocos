@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { conferir } from './componentes/formularios/Anexos';
-import { OBRAS } from './dados/obras';
+import { OBRAS, TIPOS, VIDEOS } from './dados/obras';
 import { ESTADOS, UNIDADES } from './dados/unidades';
 import { buscarUnidades } from './lib/busca';
 import { emTexto } from './lib/email';
@@ -97,6 +97,17 @@ describe('formulários', () => {
       ]),
     ).toBe('Nome: Ana\nÁrea: 80');
   });
+});
+
+it('toda categoria de obra tem foto e todo vídeo tem capa', () => {
+  for (const { nome } of TIPOS)
+    expect(
+      OBRAS.some((o) => o.tipos.includes(nome)),
+      nome,
+    ).toBe(true);
+  for (const nome of [...VIDEOS.map((v) => v.nome), 'abertura', 'abertura-hd'])
+    for (const fim of ['mp4', 'webp'])
+      expect(existsSync(`public/videos/${nome}.${fim}`), nome).toBe(true);
 });
 
 it('toda foto de obra existe nos dois tamanhos', () => {

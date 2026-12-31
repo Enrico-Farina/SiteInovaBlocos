@@ -13,7 +13,7 @@ export const PAGINAS: readonly Pagina[] = [
     caminho: '/',
     titulo: `${MARCA} | Paredes termoacústicas prontas`,
     descricao:
-      'Paredes prontas de microconcreto com EPS no miolo. Veja o bloco por dentro, os ensaios do SENAI, as obras e a unidade mais próxima.',
+      'Paredes prontas de microconcreto com EPS no miolo. Veja as obras em foto e vídeo, os ensaios do SENAI e a unidade mais próxima.',
   },
   {
     caminho: '/sistema',
@@ -24,7 +24,8 @@ export const PAGINAS: readonly Pagina[] = [
   {
     caminho: '/obras',
     titulo: `Obras executadas | ${MARCA}`,
-    descricao: 'Fotos e vídeos de casas, sobrados, galpões e prédios feitos com paredes prontas.',
+    descricao:
+      'Fotos e vídeos de casas, galpões, kitnets e prédios com paredes prontas, da fundação à obra acabada.',
   },
   {
     caminho: '/onde-encontrar',

@@ -1,7 +1,12 @@
 import { cn } from 'cn';
+import type { ComponentProps } from 'react';
 import type { Obra } from '@/dados/obras';
 
-export function Foto({ obra: o, className }: { obra: Obra; className?: string }) {
+export function Foto({
+  obra: o,
+  className,
+  ...resto
+}: { obra: Obra } & Omit<ComponentProps<'img'>, 'src' | 'srcSet' | 'alt'>) {
   const pequena = Math.min(720, o.largura);
   return (
     <img
@@ -14,6 +19,7 @@ export function Foto({ obra: o, className }: { obra: Obra; className?: string })
       loading="lazy"
       decoding="async"
       className={cn('size-full object-cover', className)}
+      {...resto}
     />
   );
 }

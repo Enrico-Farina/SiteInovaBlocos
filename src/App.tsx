@@ -14,7 +14,7 @@ import SejaFranqueado from './paginas/SejaFranqueado';
 import Sistema from './paginas/Sistema';
 import { MUDARAM, tituloDe } from './rotas';
 
-/** Cada página abre no alto, ou na seção pedida. Ao voltar, o navegador cuida da posição. */
+/** Cada página abre no alto, ou na seção pedida. Ao voltar ou trocar um filtro, a posição fica. */
 function AoNavegar() {
   const { pathname, hash, key } = useLocation();
   const tipo = useNavigationType();
@@ -23,7 +23,7 @@ function AoNavegar() {
   }, [pathname]);
   useEffect(() => {
     if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
-    else if (tipo !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
+    else if (tipo === 'PUSH') window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname, hash, key, tipo]);
   return null;
 }

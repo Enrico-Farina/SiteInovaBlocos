@@ -142,17 +142,6 @@
   animation-delay: calc(sibling-index() * 70ms);
 }
 
-/* A imagem de reserva espera o 3D: só aparece se ele não chegar. */
-@keyframes aparecer {
-  from {
-    opacity: 0;
-  }
-}
-
-.aparecer-tarde {
-  animation: aparecer 0.4s 2s backwards;
-}
-
 .bloco-novo {
   animation: assentar 0.45s cubic-bezier(0.3, 0.7, 0.3, 1) backwards;
 }

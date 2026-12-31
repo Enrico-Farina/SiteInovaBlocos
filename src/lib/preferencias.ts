@@ -33,3 +33,11 @@ const semMudanca = () => () => undefined;
 
 /** Falso no HTML gerado no build, para o navegador receber a imagem parada antes do 3D. */
 export const useWebGL = () => useSyncExternalStore(semMudanca, temWebGL, () => false);
+
+/** Falso no HTML gerado no build, que não conhece o que vem depois do `?` no endereço. */
+export const useNoNavegador = () =>
+  useSyncExternalStore(
+    semMudanca,
+    () => true,
+    () => false,
+  );

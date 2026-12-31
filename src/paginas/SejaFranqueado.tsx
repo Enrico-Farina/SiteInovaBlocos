@@ -28,21 +28,22 @@ export default function SejaFranqueado() {
   return (
     <>
       <Topo
+        foto="entrega-munck"
         titulo="Leve a Inova Blocos para a sua região"
         texto={`Já são ${UNIDADES.length} unidades. A próxima pode ser a sua, com treinamento e suporte da franqueadora.`}
       >
-        <Button asChild variant="escuro" size="lg" className="mt-8">
+        <Button asChild size="lg" className="mt-8">
           <a href="#interesse">Tenho interesse</a>
         </Button>
       </Topo>
 
       <section className="moldura grid gap-x-16 gap-y-12 py-20 lg:grid-cols-[1fr_1.1fr] lg:py-28">
         <img
-          src="/imagens/obras/palete.webp"
-          alt="Blocos prontos empilhados em um palete"
-          width={739}
-          height={947}
-          className="h-full max-h-[40rem] w-full rounded-xl object-cover"
+          src="/imagens/obras/estoque-blocos.webp"
+          alt="Blocos prontos, paletizados"
+          width={1526}
+          height={1284}
+          className="h-full max-h-[40rem] w-full rounded-2xl object-cover"
         />
         <div>
           <h2 className="titulo text-[2rem] lg:text-5xl">Por que abrir uma unidade</h2>

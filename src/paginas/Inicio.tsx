@@ -1,9 +1,11 @@
 import { Abertura } from '@/componentes/inicio/Abertura';
 import { Calculadora } from '@/componentes/inicio/Calculadora';
+import { Chamada } from '@/componentes/inicio/Chamada';
 import { Contato } from '@/componentes/inicio/Contato';
+import { DoChaoAoAcabamento } from '@/componentes/inicio/DoChaoAoAcabamento';
+import { DoAlto } from '@/componentes/inicio/DoAlto';
 import { Ensaios } from '@/componentes/inicio/Ensaios';
 import { NaObra } from '@/componentes/inicio/NaObra';
-import { PorDentro } from '@/componentes/inicio/PorDentro';
 import { Produtos } from '@/componentes/inicio/Produtos';
 import { Rede } from '@/componentes/inicio/Rede';
 import { Sobre } from '@/componentes/inicio/Sobre';
@@ -14,11 +16,13 @@ export default function Inicio() {
     <>
       <Abertura />
       <Sobre />
-      <PorDentro />
       <NaObra />
+      <DoChaoAoAcabamento />
       <Vantagens />
       <Produtos />
       <Ensaios />
+      <Chamada />
+      <DoAlto />
       <Calculadora />
       <Rede />
       <Contato />

@@ -24,9 +24,10 @@ O site abre em http://localhost:5180. Antes de publicar, rode `pnpm check`: ele 
 | --- | --- |
 | Telefone, e-mail, endereço, CNPJ, redes sociais | `src/dados/empresa.ts` |
 | Unidades: incluir, tirar, trocar contato | `src/dados/unidades.ts` |
-| Fotos e vídeos das obras | `src/dados/obras.ts` e `public/imagens/obras/` |
+| Fotos e vídeos das obras | `src/dados/obras.ts`, `public/imagens/obras/` e `public/videos/` |
+| Vídeo da abertura | `public/videos/abertura-hd.*` (computador) e `abertura.*` (celular) |
 | Ensaios do SENAI | `src/dados/ensaios.ts` |
-| Ficha técnica, montagem e perguntas | `src/dados/sistema.ts` e `src/dados/etapas.ts` |
+| Ficha técnica, montagem e perguntas | `src/dados/sistema.ts` |
 | Seções da página inicial | `src/componentes/inicio/` |
 | Demais páginas | `src/paginas/` |
 | Cores e letras | `src/index.css` |

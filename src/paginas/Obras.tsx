@@ -1,34 +1,41 @@
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { Foto } from '@/componentes/Foto';
 import { Janela } from '@/componentes/Janela';
 import { Playlists } from '@/componentes/Playlists';
 import { Topo } from '@/componentes/Topo';
-import { OBRAS, type Obra } from '@/dados/obras';
+import { VistasDoAlto } from '@/componentes/VistasDoAlto';
+import { OBRAS, TIPOS, type Obra } from '@/dados/obras';
+import { useNoNavegador } from '@/lib/preferencias';
 
-const FILTROS = ['Todas', 'Casas', 'Prédios e comércio', 'Montagem'] as const;
+const FILTROS = [{ nome: 'Todas', endereco: '' }, ...TIPOS] as const;
 
 export default function Obras() {
-  const [filtro, setFiltro] = useState<(typeof FILTROS)[number]>('Todas');
+  const [busca, setBusca] = useSearchParams();
+  const noNavegador = useNoNavegador();
+  const pedido = noNavegador ? busca.get('tipo') : null;
+  const filtro = FILTROS.find((f) => f.endereco === pedido)?.nome ?? 'Todas';
   const [aberta, setAberta] = useState<number | null>(null);
-  const obras = OBRAS.filter((o) => filtro === 'Todas' || o.tipo === filtro);
+  const obras = OBRAS.filter((o) => filtro === 'Todas' || o.tipos.includes(filtro));
   return (
     <>
       <Topo
         titulo="Obras executadas"
-        texto="Casas, sobrados, galpões e prédios levantados com Inova Blocos Paredes Prontas."
+        texto="Casas, galpões, kitnets e prédios com Inova Blocos Paredes Prontas, da fundação à obra acabada."
+        foto="kitnets-corredor"
       />
       <section className="moldura py-16 lg:py-20">
         <div role="group" aria-label="Tipo de obra" className="flex flex-wrap gap-2">
           {FILTROS.map((f) => (
             <button
-              key={f}
+              key={f.nome}
               type="button"
-              aria-pressed={filtro === f}
-              onClick={() => setFiltro(f)}
+              aria-pressed={filtro === f.nome}
+              onClick={() => setBusca(f.endereco ? { tipo: f.endereco } : {}, { replace: true })}
               className="min-h-11 rounded-full border-2 border-grafite px-4 font-semibold transition-colors hover:bg-concreto aria-pressed:bg-grafite aria-pressed:text-white"
             >
-              {f}
+              {f.nome}
             </button>
           ))}
         </div>
@@ -38,12 +45,14 @@ export default function Obras() {
               <button
                 type="button"
                 onClick={() => setAberta(i)}
-                className="group relative block w-full overflow-hidden rounded-sm text-left"
+                className="group relative block w-full text-left"
               >
-                <Foto
-                  obra={o}
-                  className="h-auto transition-transform duration-500 group-hover:scale-103"
-                />
+                <span className="block overflow-hidden rounded-xl">
+                  <Foto
+                    obra={o}
+                    className="h-auto transition-transform duration-500 group-hover:scale-103"
+                  />
+                </span>
                 <span className="block pt-2 pb-1 text-[0.9375rem] leading-snug font-semibold">
                   {o.legenda}
                 </span>
@@ -55,7 +64,11 @@ export default function Obras() {
 
       <section id="videos" className="bg-concreto py-16 lg:py-24">
         <div className="moldura">
-          <h2 className="titulo text-[2rem] lg:text-5xl">Obras e depoimentos em vídeo</h2>
+          <h2 className="titulo text-[2rem] lg:text-5xl">As obras vistas do alto</h2>
+          <VistasDoAlto className="mt-10" />
+          <h2 className="titulo mt-20 text-[2rem] lg:mt-28 lg:text-5xl">
+            Obras e depoimentos em vídeo
+          </h2>
           <p className="mt-4 mb-10 max-w-[56ch] text-lg text-secundario">
             O canal oficial mostra a montagem, os ensaios e quem já construiu. As playlists abrem no
             YouTube.
