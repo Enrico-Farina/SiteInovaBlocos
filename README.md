@@ -1,33 +1,51 @@
-Inova Blocos Paredes Prontas – Plataforma de Franquias
-Inova Blocos Paredes Prontas é uma empresa especializada em soluções de paredes prontas e pré-moldadas, com sede em Campinas/SP e atuação nacional através de suas franquias.
+# Site da Inova Blocos Paredes Prontas
 
-Este repositório contém o código-fonte do site institucional da marca, cujo objetivo é apresentar a empresa, facilitar o contato com as franquias e fornecer informações claras sobre as unidades ativas.
+O site institucional da franquia, em [inovablocos.com.br](https://inovablocos.com.br): o sistema, as obras, as unidades, o orçamento e o cadastro de novos franqueados.
 
-⚠️ Aviso Legal
-Este repositório é de uso exclusivamente expositivo. O código e os conteúdos aqui presentes são propriedade da Inova Blocos. Não é permitida a reprodução, distribuição ou reutilização sem autorização formal.
+> **Aviso legal.** Este repositório é de uso exclusivamente expositivo. O código e os conteúdos aqui presentes são propriedade da Inova Blocos. Não é permitida a reprodução, distribuição ou reutilização sem autorização formal.
 
-📌 Sobre o Projeto
-O site possui uma estrutura simples e objetiva, incluindo:
+## Rodar no computador
 
-Página principal com cards de franquias
+Precisa do Node 24 e do pnpm.
 
-Informações como:
+```bash
+pnpm install
+```
 
-Nome da unidade
+```bash
+pnpm dev
+```
 
-Região de atendimento
+O site abre em http://localhost:5180. Antes de publicar, rode `pnpm check`: ele confere o código, os tipos e os testes, e gera a versão final em `dist/`. Para ver essa versão, `pnpm preview` (http://localhost:4180).
 
-Número de WhatsApp
+## Onde mudar cada coisa
 
-Link para a página individual da franquia
+| O quê | Arquivo |
+| --- | --- |
+| Telefone, e-mail, endereço, CNPJ, redes sociais | `src/dados/empresa.ts` |
+| Unidades: incluir, tirar, trocar contato | `src/dados/unidades.ts` |
+| Fotos e vídeos das obras | `src/dados/obras.ts` e `public/imagens/obras/` |
+| Ensaios do SENAI | `src/dados/ensaios.ts` |
+| Ficha técnica, montagem e perguntas | `src/dados/sistema.ts` e `src/dados/etapas.ts` |
+| Seções da página inicial | `src/componentes/inicio/` |
+| Demais páginas | `src/paginas/` |
+| Cores e letras | `src/index.css` |
+| Apostila e ficha em PDF | `public/PDFs/` (mantenha o nome do arquivo) |
 
-🧰 Tecnologias Utilizadas
-HTML5
+Uma unidade nova em `unidades.ts` já entra no mapa, na busca, no contador e ganha a própria página.
 
-CSS3
+## Como funciona
 
-(Opcional: JavaScript)
+React, TypeScript, Vite e Tailwind. As cenas em 3D usam three.js e só são baixadas quando vão aparecer. O build gera um HTML pronto por página, então o Google lê o conteúdo sem depender do JavaScript. Os endereços do site antigo continuam valendo.
 
-📍 Uso e Visualização
-Este projeto pode ser executado localmente ao abrir o arquivo index.html em qualquer navegador moderno.
-A versão oficial está hospedada sob domínio próprio e gerenciada internamente pela Inova Blocos.
+Os formulários enviam pelo EmailJS (`src/lib/email.ts`). A chave é pública por desenho: a proteção é a lista de domínios permitidos, no painel do EmailJS. O EmailJS não leva os arquivos do orçamento; depois do envio, o cliente é levado a mandá-los pelo WhatsApp.
+
+## Publicar
+
+O GitHub Actions confere e publica a cada envio para a `main` (`.github/workflows/publicar.yml`).
+
+**Antes do primeiro envio**, em Settings, Pages, troque a origem de "Deploy from a branch" para "GitHub Actions". Sem isso o GitHub publica o código-fonte e o site sai do ar.
+
+## Pastas antigas
+
+`legado/` guarda o site anterior e `docs/historico/`, as anotações da época. Nada ali é publicado no site.

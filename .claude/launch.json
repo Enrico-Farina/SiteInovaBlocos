@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "site", "runtimeExecutable": "pnpm", "runtimeArgs": ["dev"], "port": 5180 },
+    { "name": "site-final", "runtimeExecutable": "pnpm", "runtimeArgs": ["preview"], "port": 4180 }
+  ]
+}
