@@ -24,6 +24,9 @@ export async function enviarEmail(mensagem: Mensagem): Promise<void> {
   );
 }
 
+/** O mesmo conteúdo do e-mail, pronto para a conversa no WhatsApp. */
+export const textoDaConversa = (m: Mensagem) => `${m.subject}\n\n${m.message}`;
+
 /** Junta as respostas em um texto só, porque o modelo do e-mail tem um único campo de mensagem. */
 export const emTexto = (linhas: readonly (readonly [rotulo: string, valor: string])[]) =>
   linhas

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Campo, AreaDeTexto } from '@/componentes/formularios/Campo';
 import { Enviado, Formulario } from '@/componentes/formularios/Formulario';
 import { EMAIL, ENDERECO, HORARIO, TELEFONE, linkWhatsapp } from '@/dados/empresa';
+import { emTexto } from '@/lib/email';
 import { aoDigitarTelefone } from '@/lib/telefone';
 
 export function Contato() {
@@ -38,7 +39,12 @@ export function Contato() {
             email: ler('email'),
             phone: ler('phone'),
             subject: ler('subject'),
-            message: ler('message'),
+            message: emTexto([
+              ['Nome', ler('name')],
+              ['E-mail', ler('email')],
+              ['Telefone', ler('phone')],
+              ['Mensagem', ler('message')],
+            ]),
           })}
           confirmacao={(outro) => (
             <Enviado titulo="Mensagem enviada" outro={outro}>

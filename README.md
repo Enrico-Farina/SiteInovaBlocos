@@ -38,7 +38,9 @@ Uma unidade nova em `unidades.ts` já entra no mapa, na busca, no contador e gan
 
 React, TypeScript, Vite e Tailwind. As cenas em 3D usam three.js e só são baixadas quando vão aparecer. O build gera um HTML pronto por página, então o Google lê o conteúdo sem depender do JavaScript. Os endereços do site antigo continuam valendo.
 
-Os formulários enviam pelo EmailJS (`src/lib/email.ts`). A chave é pública por desenho: a proteção é a lista de domínios permitidos, no painel do EmailJS. O EmailJS não leva os arquivos do orçamento; depois do envio, o cliente é levado a mandá-los pelo WhatsApp.
+Os três formulários abrem o WhatsApp com o texto pronto. É provisório: a conexão do EmailJS com o Gmail expirou. Para voltar ao e-mail, reconecte o Gmail no painel do EmailJS e troque `ENVIO_DOS_FORMULARIOS` para `'email'` em `src/dados/empresa.ts`.
+
+O envio por e-mail usa o EmailJS (`src/lib/email.ts`). A chave é pública por desenho: a proteção é a lista de domínios permitidos, no painel do EmailJS. O EmailJS não leva os arquivos do orçamento; depois do envio, o cliente é levado a mandá-los pelo WhatsApp.
 
 ## Publicar
 

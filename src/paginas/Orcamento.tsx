@@ -42,6 +42,7 @@ export default function Orcamento() {
         <div ref={caixa}>
           <Formulario
             botao="Pedir orçamento"
+            anexar={arquivos.map((a) => a.name)}
             montar={(ler) => {
               setNome(ler('nome'));
               return {
@@ -60,10 +61,7 @@ export default function Orcamento() {
                   ['Prazo desejado', ler('prazo')],
                   ['Descrição', ler('descricao')],
                   ['Observações', ler('observacoes')],
-                  [
-                    'Arquivos que o cliente vai mandar pelo WhatsApp',
-                    arquivos.map((a) => a.name).join(', '),
-                  ],
+                  ['Arquivos a enviar pelo WhatsApp', arquivos.map((a) => a.name).join(', ')],
                 ]),
               };
             }}

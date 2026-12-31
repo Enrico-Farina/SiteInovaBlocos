@@ -3,22 +3,28 @@ import { SendIcon } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { IconeWhatsapp } from '@/componentes/Icones';
 import { Button } from '@/componentes/ui/button';
-import { EMAIL, linkWhatsapp } from '@/dados/empresa';
-import { enviarEmail, type Mensagem } from '@/lib/email';
+import { EMAIL, ENVIO_DOS_FORMULARIOS, linkWhatsapp } from '@/dados/empresa';
+import { enviarEmail, textoDaConversa, type Mensagem } from '@/lib/email';
 
-type Estado = 'preenchendo' | 'enviando' | 'enviado' | 'falhou';
+type Estado = 'preenchendo' | 'enviando' | 'enviado' | 'falhou' | 'na-conversa';
+
+const PELO_WHATSAPP = ENVIO_DOS_FORMULARIOS === 'whatsapp';
 
 /** Lê o valor de um campo pelo nome. */
 export type Leitor = (nome: string) => string;
 
 /**
- * Envio dos três formulários do site. Só diz que enviou depois que o serviço confirma; se falhar,
+ * Envio dos três formulários do site, por e-mail ou pelo WhatsApp (`ENVIO_DOS_FORMULARIOS`).
+ *
+ * No WhatsApp, abre a conversa com o texto pronto. O site não tem como saber se a pessoa tocou em
+ * enviar, então não diz que enviou, e o formulário continua preenchido. Por e-mail, só diz que enviou depois que o serviço confirma; se falhar,
  * o que foi digitado continua na tela e pode seguir pelo WhatsApp.
  */
 export function Formulario({
   montar,
   botao,
   confirmacao,
+  anexar,
   className,
   children,
 }: {
@@ -26,6 +32,8 @@ export function Formulario({
   botao: string;
   /** O que aparece no lugar do formulário depois do envio. */
   confirmacao: (outro: () => void) => ReactNode;
+  /** Nomes dos arquivos que a pessoa precisa anexar na conversa. */
+  anexar?: readonly string[];
   className?: string;
   children: ReactNode;
 }) {
@@ -34,7 +42,7 @@ export function Formulario({
   const aviso = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (estado === 'enviado' || estado === 'falhou') aviso.current?.focus();
+    if (estado !== 'preenchendo' && estado !== 'enviando') aviso.current?.focus();
   }, [estado]);
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
@@ -43,9 +51,15 @@ export function Formulario({
     const dados = new FormData(e.currentTarget);
     const ler: Leitor = (nome) => String(dados.get(nome) ?? '');
     const mensagem = montar(ler);
-    setTexto(`${mensagem.subject}\n\n${mensagem.message}`);
+    const conversa = textoDaConversa(mensagem);
+    setTexto(conversa);
     // Campo invisível: só robôs preenchem.
     if (ler('site')) return setEstado('enviado');
+    if (PELO_WHATSAPP) {
+      window.open(linkWhatsapp(conversa), '_blank', 'noopener,noreferrer');
+      setEstado('na-conversa');
+      return;
+    }
     setEstado('enviando');
     try {
       await enviarEmail(mensagem);
@@ -68,6 +82,33 @@ export function Formulario({
       <div aria-hidden className="absolute -left-[999rem]">
         <input type="text" name="site" tabIndex={-1} autoComplete="off" aria-label="Não preencha" />
       </div>
+      {estado === 'na-conversa' && (
+        <div
+          ref={aviso}
+          tabIndex={-1}
+          role="status"
+          className="rounded-lg border-2 border-inova-escuro bg-inova-fundo p-4 sm:col-span-2"
+        >
+          <p className="font-bold">Falta tocar em enviar no WhatsApp.</p>
+          <p className="mt-1">
+            Abrimos a conversa com o seu texto pronto. Se ela não apareceu,{' '}
+            <a
+              href={linkWhatsapp(texto)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-4"
+            >
+              abra por aqui
+            </a>
+            .
+          </p>
+          {!!anexar?.length && (
+            <p className="mt-2">
+              Depois, anexe na mesma conversa: <strong>{anexar.join(', ')}</strong>.
+            </p>
+          )}
+        </div>
+      )}
       {estado === 'falhou' && (
         <div
           ref={aviso}
@@ -92,11 +133,17 @@ export function Formulario({
       )}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-2">
         <Button type="submit" size="lg" disabled={estado === 'enviando'} className="max-sm:w-full">
-          <SendIcon className="size-5" aria-hidden />
-          {estado === 'enviando' ? 'Enviando…' : botao}
+          {PELO_WHATSAPP ? (
+            <IconeWhatsapp className="size-5" />
+          ) : (
+            <SendIcon className="size-5" aria-hidden />
+          )}
+          {estado === 'enviando' ? 'Enviando…' : PELO_WHATSAPP ? `${botao} pelo WhatsApp` : botao}
         </Button>
         <p className="max-w-[40ch] text-sm text-secundario">
-          Seus dados vão por e-mail para a equipe da Inova Blocos, só para responder a você.
+          {PELO_WHATSAPP
+            ? 'Abre uma conversa com a Inova Blocos, com as suas respostas já escritas.'
+            : 'Seus dados vão por e-mail para a equipe da Inova Blocos, só para responder a você.'}
         </p>
       </div>
     </form>
